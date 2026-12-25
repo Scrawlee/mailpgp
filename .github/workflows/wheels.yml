@@ -1,7 +1,13 @@
-# Builds the Python packages of every system, to be downloaded from the run
-# and published. Started by hand.
+# Builds the Python packages of every system and, if asked, publishes them on
+# PyPI. Started by hand.
 name: Python wheels
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish on PyPI
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -40,3 +46,17 @@ jobs:
         with:
           name: source
           path: python/dist
+  publish:
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    needs: [wheel, source]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      # PyPI trusts this workflow: there is no password.
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
