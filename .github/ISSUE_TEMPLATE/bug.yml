@@ -1,0 +1,36 @@
+name: Bug
+description: A mail is not encrypted, cannot be read, or an error should not be there
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Issues are public: leave out real addresses, message contents and keys.
+        A vulnerability is reported [in private](https://github.com/Scrawlee/mailpgp/security/advisories/new).
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options: [JavaScript, Python, Go, Rust]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Of mailpgp, and of Node, Python, Go or Rust
+      placeholder: mailpgp 0.1.0, Node 24
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what you expected
+      description: With the `status` or the error code
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The smallest code that shows it
+      render: text

@@ -1,0 +1,6 @@
+version: 2
+updates:
+  - { package-ecosystem: cargo, directory: /, schedule: { interval: monthly }, groups: { cargo: { patterns: ["*"] } }, commit-message: { prefix: build } }
+  - { package-ecosystem: npm, directory: /npm, schedule: { interval: monthly }, groups: { npm: { patterns: ["*"] } }, commit-message: { prefix: build } }
+  - { package-ecosystem: gomod, directory: /go, schedule: { interval: monthly }, groups: { go: { patterns: ["*"] } }, commit-message: { prefix: build } }
+  - { package-ecosystem: github-actions, directory: /, schedule: { interval: monthly }, groups: { actions: { patterns: ["*"] } }, commit-message: { prefix: ci } }
