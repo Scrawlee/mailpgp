@@ -1,0 +1,31 @@
+[package]
+name = "mailpgp"
+description = "Encrypts outgoing mail end to end when its recipient is on Proton Mail"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+keywords = ["email", "openpgp", "pgp-mime", "encryption", "smtp"]
+categories = ["email", "cryptography"]
+
+[features]
+default = ["client", "rustls"]
+# The client that asks Proton for keys. Without it: the encryption, and `Directory` for your own HTTP.
+client = ["dep:reqwest"]
+rustls = ["reqwest?/rustls"]
+native-tls = ["reqwest?/native-tls"]
+
+[dependencies]
+pgp = { version = "0.23", default-features = false }
+rand = "0.10"
+reqwest = { version = "0.13", default-features = false, optional = true }
+serde_json = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt", "net", "io-util"] }
+
+[[example]]
+name = "seal"
+required-features = ["client"]
