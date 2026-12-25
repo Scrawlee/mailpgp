@@ -1,0 +1,26 @@
+{
+  "name": "mailpgp",
+  "version": "0.1.0",
+  "description": "Encrypts outgoing mail end to end when its recipient is on Proton Mail",
+  "keywords": ["email", "proton", "protonmail", "openpgp", "pgp", "pgp-mime", "encryption", "smtp", "nodemailer"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Scrawlee/mailpgp.git", "directory": "npm" },
+  "type": "module",
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" },
+    "./core": { "types": "./src/core.d.ts", "default": "./src/core.js" },
+    "./mailpgp.wasm": "./dist/mailpgp.wasm"
+  },
+  "files": ["src", "dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "nodemailer": "^11.1.0",
+    "openpgp": "^6.3.3"
+  }
+}
