@@ -1,0 +1,17 @@
+[package]
+name = "mailpgp-python"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "_core"
+crate-type = ["cdylib"]
+# Its tests are in Python.
+test = false
+doc = false
+
+[dependencies]
+mailpgp = { path = "../mailpgp", default-features = false }
+pyo3 = { version = "0.30", features = ["abi3-py310", "extension-module"] }

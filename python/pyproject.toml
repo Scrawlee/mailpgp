@@ -1,0 +1,22 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "mailpgp"
+description = "Encrypts outgoing mail end to end when its recipient is on Proton Mail"
+readme = "../README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["email", "proton", "protonmail", "openpgp", "pgp", "pgp-mime", "encryption", "smtp"]
+classifiers = ["Programming Language :: Python :: 3", "Programming Language :: Rust", "Topic :: Communications :: Email", "Typing :: Typed"]
+dynamic = ["version"]
+
+[project.urls]
+Repository = "https://github.com/Scrawlee/mailpgp"
+
+[tool.maturin]
+manifest-path = "../crates/mailpgp-python/Cargo.toml"
+module-name = "mailpgp._core"
+python-source = "."
