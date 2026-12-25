@@ -1,0 +1,42 @@
+# Builds the Python packages of every system, to be downloaded from the run
+# and published. Started by hand.
+name: Python wheels
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  wheel:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu, options: --zig --compatibility manylinux2014 }
+          - { os: ubuntu-latest, target: aarch64-unknown-linux-gnu, options: --zig --compatibility manylinux2014 }
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-musl, options: --zig --compatibility musllinux_1_2 }
+          - { os: ubuntu-latest, target: aarch64-unknown-linux-musl, options: --zig --compatibility musllinux_1_2 }
+          - { os: macos-latest, target: aarch64-apple-darwin, options: "" }
+          - { os: macos-latest, target: x86_64-apple-darwin, options: "" }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, options: "" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: rustup target add ${{ matrix.target }}
+      - run: pip install "maturin[zig]"
+      - run: maturin build --release --target ${{ matrix.target }} ${{ matrix.options }} --out dist
+        working-directory: python
+      - uses: actions/upload-artifact@v5
+        with:
+          name: wheel-${{ matrix.target }}
+          path: python/dist
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: pipx run maturin sdist --out dist
+        working-directory: python
+      - uses: actions/upload-artifact@v5
+        with:
+          name: source
+          path: python/dist
